@@ -34,11 +34,11 @@
   --line-dark: rgba(255, 255, 255, 0.15);
   --line-dark-soft: rgba(255, 255, 255, 0.09);
 
-  /* 글꼴 — 제목은 명조 계열, 본문은 고딕 계열 (설치된 시스템 글꼴) */
-  --serif: "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", "Apple SD Gothic Neo",
-           "Batang", Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-          "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* 글꼴 — 전부 고딕 계열. 모던 주택에 맞춘 깔끔한 산세리프 (설치된 시스템 글꼴) */
+  --display: "Pretendard Variable", "Pretendard", system-ui, -apple-system, BlinkMacSystemFont,
+             "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto,
+             "Helvetica Neue", Arial, sans-serif;
+  --sans: var(--display);
 
   --wrap: 1180px;
   --gutter: clamp(20px, 5vw, 56px);
@@ -69,11 +69,11 @@ body {
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   color: var(--ink);
-  font-weight: 500;
-  line-height: 1.34;
-  letter-spacing: -0.012em;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
 }
 
 p { margin: 0; }
@@ -156,7 +156,7 @@ dl, dd, dt { margin: 0; }
 }
 
 .brand-en {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 17.5px;
   font-weight: 600;
   letter-spacing: 0.3em;
@@ -306,7 +306,7 @@ dl, dd, dt { margin: 0; }
   margin: 0;
   padding: 6px 0 6px clamp(18px, 3vw, 28px);
   border-left: 1px solid var(--brass);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(18px, 3.2vw, 23px);
   line-height: 1.72;
   letter-spacing: -0.01em;
@@ -477,9 +477,9 @@ dl, dd, dt { margin: 0; }
 .hero h1 {
   font-size: clamp(33px, 6.4vw, 66px);
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: #fbf8f0;
-  font-weight: 500;
+  font-weight: 600;
   text-wrap: balance;
 }
 
@@ -525,7 +525,7 @@ dl, dd, dt { margin: 0; }
 }
 .hero-facts .k {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(19px, 2.4vw, 25px);
   line-height: 1.2;
   letter-spacing: 0.01em;
@@ -597,7 +597,7 @@ dl, dd, dt { margin: 0; }
   color: var(--muted);
 }
 .figure figcaption .fig-no {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--brass);
@@ -650,7 +650,7 @@ dl, dd, dt { margin: 0; }
 }
 .fact .num {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 11px;
   letter-spacing: 0.2em;
   color: var(--brass);
@@ -696,7 +696,7 @@ dl, dd, dt { margin: 0; }
   margin-bottom: 18px;
 }
 .phase-no {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 10.5px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -892,7 +892,7 @@ dl, dd, dt { margin: 0; }
 .type-size {
   display: block;
   margin-top: 6px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(26px, 3vw, 30px);
   line-height: 1.2;
   color: var(--forest);
@@ -974,7 +974,7 @@ dl, dd, dt { margin: 0; }
   background: rgba(255, 253, 248, 0.6);
 }
 .chip .chip-num {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 10.5px;
   letter-spacing: 0.14em;
   color: var(--brass);
@@ -1153,7 +1153,7 @@ tbody th {
 }
 .map-slot strong {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 16px;
   color: var(--moss);
   margin-bottom: 8px;
@@ -1181,7 +1181,7 @@ tbody th {
 }
 .contact-card .value {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(17px, 2vw, 20px);
   line-height: 1.45;
   color: var(--ink);

@@ -71,10 +71,11 @@ h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--display);
   color: var(--ink);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.022em;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.026em;
 }
+h3, h4 { font-weight: 600; }
 
 p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -477,9 +478,9 @@ dl, dd, dt { margin: 0; }
 .hero h1 {
   font-size: clamp(33px, 6.4vw, 66px);
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.032em;
   color: #fbf8f0;
-  font-weight: 600;
+  font-weight: 700;
   text-wrap: balance;
 }
 

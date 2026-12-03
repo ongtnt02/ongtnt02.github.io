@@ -7,6 +7,7 @@
 <meta name="description" content="더현대 광주를 품은 광주 최초 복합도시, 올 뉴 챔피언스시티 1차. 지하 3층~지상 49층 12개동 3,216세대, 전용 84~214㎡. 모델하우스 방문 예약 1555-1824.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#111714">
 <link rel="canonical" href="https://ongtnt02.github.io/champions-city/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="올 뉴 챔피언스시티 1차">
@@ -534,6 +535,11 @@
 
   // 예약 폼 → 전화 연결 + 내용 복사
   var form = document.getElementById('reserveForm');
+  var dateEl = document.getElementById('rDate');
+  if (dateEl) {
+    var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+    dateEl.min = t.toISOString().slice(0, 10);
+  }
   var msg = document.getElementById('formMsg');
   form.addEventListener('submit', function (e) {
     e.preventDefault();

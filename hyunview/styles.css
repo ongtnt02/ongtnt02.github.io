@@ -399,7 +399,7 @@ a { color: inherit; }
 .event-media img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1053 / 1494;
+  aspect-ratio: 1024 / 1536;
   object-fit: contain;
   object-position: 50% 0;
 }
@@ -1436,7 +1436,7 @@ a.contact-card:focus-visible {
   .stat { padding: 16px 18px 18px; }
   .event-card { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: stretch; }
   .event-media { display: flex; align-items: center; justify-content: center; }
-  .event-media img { height: auto; aspect-ratio: 1053 / 1494; }
+  .event-media img { height: auto; aspect-ratio: 1024 / 1536; }
   .event-copy { padding: 30px 28px 26px; }
   .event-download { width: 100%; }
   section[id] { scroll-margin-top: 68px; }

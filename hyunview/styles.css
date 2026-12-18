@@ -1502,3 +1502,19 @@ a.contact-card:focus-visible {
   .hero h1, .section-contact h2, .footer-brand { color: #000 !important; }
   .hero-media, .hero-veil { display: none; }
 }
+
+/* ------------------------------------------------------------
+   관련 사이트 (허브·상호 링크)
+   ------------------------------------------------------------ */
+.footer-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 12px;
+  font-size: .72rem;
+  line-height: 1.7;
+  color: #79887c;
+}
+.footer-related a { color: #a9b8ac; text-decoration: none; }
+.footer-related a:hover { color: #f6e3bd; }

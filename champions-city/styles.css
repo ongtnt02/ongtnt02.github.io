@@ -513,3 +513,9 @@ button{font:inherit;color:inherit}
       linear-gradient(180deg,rgba(9,13,12,.52) 0%,rgba(9,13,12,.28) 20%,rgba(9,13,12,.6) 52%,rgba(8,11,10,.94) 100%);
   }
 }
+
+/* 관련 사이트 (허브·상호 링크) */
+.foot-related{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:14px;font-size:11px;line-height:1.7;color:rgba(255,255,255,.38)}
+.foot-related .footer-related-title{color:rgba(255,255,255,.32)}
+.foot-related a{color:rgba(255,255,255,.62);text-decoration:none}
+.foot-related a:hover{color:#fff}

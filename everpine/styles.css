@@ -1373,3 +1373,18 @@ tbody th {
   .hero-media, .page-head-bg { display: none; }
   .hero h1, .hero-lede { color: #000; }
 }
+
+/* ---------- 관련 사이트 (허브·상호 링크) ---------- */
+.footer-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin-top: 18px;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+  color: #77756d;
+}
+.footer-related a { color: #c0bcb0; transition: color 0.18s ease; }
+.footer-related a:hover { color: #fff; }

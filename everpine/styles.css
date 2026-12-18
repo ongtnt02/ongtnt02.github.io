@@ -1353,6 +1353,12 @@ tbody th {
   .footer-top { grid-template-columns: 1fr auto; align-items: center; }
 }
 
+/* ---------- 좁은 데스크톱(720~800px) 내비 ----------
+   메뉴가 7개(영상 소식 포함)로 늘어도 한 줄에 들어가도록 간격을 줄인다. */
+@media (min-width: 720px) and (max-width: 800px) {
+  .site-nav { gap: 12px; font-size: 12.5px; }
+}
+
 /* ---------- 접근성·인쇄 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

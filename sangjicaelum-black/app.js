@@ -15,6 +15,7 @@
       "nav.gallery": "갤러리", "nav.materials": "마감재", "nav.amenities": "커뮤니티",
       "nav.investment": "투자",
       "nav.location": "입지", "nav.cta": "방문 예약",
+      "nav.sns": "SNS", "nav.snsAria": "유튜브 채널 우리동네 아파트 (새 창)",
 
       "hero.eyebrow": "SEOUL · GANGNAM · YEOKSAM-DONG",
       "hero.lead": "세상의 모든 빛을 품은 단 하나의 검정. 강남 역삼동, 단 40세대를 위한 하이엔드 레지던스.",
@@ -292,6 +293,7 @@
       "footer.parties": "시행 (주)대풍산업 · 시공 (주)상지카일룸 · 수탁 케이비신탁(주)",
       "footer.contact": "대표 +82 2 563 2367 · 국내 상담 010-4434-2616 · 국외 상담 +82 10 8468 5552",
       "footer.note": "본 페이지는 상담 안내용 미리보기 페이지이며, 상지카일룸(주)의 공식 홈페이지가 아닙니다.",
+      "footer.snsTitle": "SNS", "footer.snsChannel": "유튜브 채널 · 우리동네 아파트", "footer.snsPlaylist": "유튜브 재생목록 · 상지카일룸 블랙",
 
       "type.duplex": "복층 레지던스", "type.single": "단층 오피스텔",
       "area.excl": "전용면적", "area.contract": "계약면적", "area.terrace": "테라스면적", "area.usable": "실사용면적",
@@ -308,6 +310,7 @@
       "nav.gallery": "Gallery", "nav.materials": "Materials", "nav.amenities": "Amenities",
       "nav.investment": "Investment",
       "nav.location": "Location", "nav.cta": "Book a visit",
+      "nav.sns": "YouTube", "nav.snsAria": "YouTube channel Woori-dongne Apartment (opens in a new tab)",
 
       "hero.eyebrow": "SEOUL · GANGNAM · YEOKSAM-DONG",
       "hero.lead": "The one black that holds every light. A high-end residence of just 40 homes in Yeoksam-dong, Gangnam.",
@@ -585,6 +588,7 @@
       "footer.parties": "Developer Daepung Industrial · Contractor Sangji Caelum · Trustee KB Asset Trust",
       "footer.contact": "Main +82 2 563 2367 · Domestic 010-4434-2616 · International +82 10 8468 5552",
       "footer.note": "This is a preview page for enquiries, not the official website of Sangji Caelum Co., Ltd.",
+      "footer.snsTitle": "SNS", "footer.snsChannel": "YouTube channel · 우리동네 아파트", "footer.snsPlaylist": "YouTube playlist · Sangji Caelum Black",
 
       "type.duplex": "Duplex residence", "type.single": "Single-level officetel",
       "area.excl": "Exclusive area", "area.contract": "Contract area", "area.terrace": "Terrace", "area.usable": "Usable area",
@@ -601,6 +605,7 @@
       "nav.gallery": "图库", "nav.materials": "材质", "nav.amenities": "配套",
       "nav.investment": "投资",
       "nav.location": "位置", "nav.cta": "预约参观",
+      "nav.sns": "YouTube", "nav.snsAria": "YouTube 频道「우리동네 아파트」（在新标签页打开）",
 
       "hero.eyebrow": "SEOUL · GANGNAM · YEOKSAM-DONG",
       "hero.lead": "包容世间一切光芒的唯一之黑。江南驿三洞，仅 40 席的高端住宅。",
@@ -878,6 +883,7 @@
       "footer.parties": "开发 大丰产业（株） · 施工 相地Caelum（株） · 受托 KB资产信托（株）",
       "footer.contact": "总机 +82 2 563 2367 · 国内顾问 010-4434-2616 · 海外咨询 +82 10 8468 5552",
       "footer.note": "本页面为咨询用预览页面，并非相地Caelum（株）的官方网站。",
+      "footer.snsTitle": "SNS", "footer.snsChannel": "YouTube 频道 · 우리동네 아파트", "footer.snsPlaylist": "YouTube 播放列表 · 相地Caelum BLACK",
 
       "type.duplex": "复式住宅", "type.single": "单层写字楼",
       "area.excl": "专有面积", "area.contract": "合同面积", "area.terrace": "露台面积", "area.usable": "实际使用面积",
@@ -1519,7 +1525,7 @@
   }
 
   function initScrollSpy() {
-    const links = $$(".site-nav a");
+    const links = $$('.site-nav a[href^="#"]');
     const secs = links
       .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
       .filter((x) => x.el);

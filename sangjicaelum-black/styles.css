@@ -111,6 +111,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 300; }
 .site-nav a {
   position: relative; font-size: 12px; letter-spacing: 0.12em;
   color: var(--ivory-dim); padding: 6px 0; transition: color 0.3s;
+  white-space: nowrap;
 }
 .site-nav a::after {
   content: ""; position: absolute; left: 0; right: 100%; bottom: 0;
@@ -138,6 +139,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 300; }
 }
 .btn-line:hover { background: var(--gold); color: #0A0A0C; border-color: var(--gold); }
 
+/* SNS(유튜브) 메뉴 */
+.site-nav .nav-ext,
+.mobile-nav .nav-ext {
+  display: inline-block; margin-left: 3px; font-size: 0.72em;
+  letter-spacing: 0; opacity: 0.7; transform: translateY(-1px);
+}
+.footer-related .footer-sns-title { margin-left: 10px; }
+
 .nav-toggle { display: none; width: 30px; height: 30px; position: relative; }
 .nav-toggle i {
   position: absolute; left: 4px; right: 4px; height: 1px; background: var(--ivory);
@@ -152,8 +161,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 300; }
   position: fixed; inset: 30px 0 0 0; z-index: 70;
   background: rgba(10, 10, 12, 0.98);
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 40px;
-  padding: 80px 24px;
+  display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: 40px;
+  padding: 56px 24px;
+  overflow-y: auto;
 }
 .mobile-nav nav { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .mobile-nav nav a {
@@ -939,6 +949,12 @@ h1, h2, h3, h4 { margin: 0; font-weight: 300; }
 }
 
 /* ------------------------------- responsive ------------------------------ */
+@media (min-width: 1101px) and (max-width: 1200px) {
+  body[data-lang="en"] .site-nav { display: none; }
+  body[data-lang="en"] .nav-toggle { display: block; }
+  body[data-lang="en"] .header-right .btn-line { display: none; }
+}
+
 @media (max-width: 1100px) {
   .site-nav { display: none; }
   .nav-toggle { display: block; }
@@ -1040,6 +1056,8 @@ body[data-lang="zh"] .sec-num,
 body[data-lang="ko"] .sec-num { letter-spacing: 0.18em; }
 body[data-lang="zh"] .site-nav a,
 body[data-lang="ko"] .site-nav a { letter-spacing: 0.06em; }
+body[data-lang="en"] .site-nav { gap: clamp(12px, 1.2vw, 22px); }
+body[data-lang="en"] .site-nav a { letter-spacing: 0.04em; }
 body[data-lang="zh"] { word-break: normal; }
 body[data-lang="zh"] .facts dd { font-family: var(--sans); font-size: 15px; line-height: 1.7; }
 body[data-lang="zh"] .tp-name,

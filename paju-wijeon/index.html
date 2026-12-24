@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261224a">
+<link rel="stylesheet" href="styles.css?v=20261224b">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LNP979JDDR"></script>
@@ -97,8 +97,8 @@
       <a href="#location">입지·호재</a>
       <a href="#lots">필지·예상가</a>
       <a href="#vision">마을 풍경</a>
-      <a href="#models">모델</a>
       <a href="#plans">도면</a>
+      <a href="#models">모델</a>
     </nav>
     <a class="header-tel" href="tel:01044342616">010-4434-2616</a>
   </div>
@@ -676,6 +676,35 @@
         </div>
 
         <p class="small-note">이 구상은 개발예정계획도·구적도의 1·2차 사업부지 6,090평 범위를 대상으로 한 구상안입니다. 추가 개발 예정 15,155평(약 15,000여 평)은 이 1·2차 6,090평에 더해져 전체 구상 21,245평(200세대급 구상)으로 이어지는 확장 예정 면적이며, 확정 사업면적이 아닙니다. 경계·면적·필지 수는 도면 판독값에 따른 구상으로, 정확한 지적경계·면적은 지적측량 성과도와 인허가 도서로 확정됩니다.</p>
+
+        <!-- 바탕이 된 원본 도면 · 개발예정계획도 / 구적도 (기존 06 도면 열람을 마스터플랜 안으로 통합) -->
+        <div class="vision-drawings" id="plans">
+          <div class="vision-drawings-head">
+            <h4 class="vision-drawings-title">바탕이 된 원본 도면 · 개발예정계획도 / 구적도</h4>
+            <p class="vision-drawings-lede">위 마스터플랜 구상이 바탕으로 삼은 두 도면을 원본 그대로 확인하실 수 있습니다. 도면 이미지를 누르면 크게 볼 수 있습니다.</p>
+          </div>
+
+          <div class="drawing-grid">
+            <article class="drawing">
+              <button class="drawing-img" type="button" data-plan="dev" aria-label="개발예정계획도 크게 보기">
+                <img src="assets/plan-dev-thumb.jpg" width="900" height="900" alt="개발예정계획도 — 경기도 파주시 월롱면 위전리 일대, S=1:1,500, 개발예정지와 1·2차 사업부지, 등고선 25~70m 표기">
+              </button>
+              <h3>개발예정계획도</h3>
+              <p>경기도 파주시 월롱면 위전리 일대 · S=1:1,500 · 수이엔씨타운플래닝주식회사. 개발예정지와 1·2차 사업부지, 등고선 25.0~70.0m를 확인할 수 있습니다.</p>
+              <div><button class="link-btn" type="button" data-plan="dev">도면 크게 보기</button></div>
+            </article>
+
+            <article class="drawing">
+              <button class="drawing-img" type="button" data-plan="parcel" aria-label="구적도 크게 보기">
+                <img src="assets/plan-parcel-thumb.jpg" width="900" height="900" alt="구적도 — 경기도 파주시 월롱면 위전리 44-39번지 외, S=1:600, 건축부지 10필지 4,125㎡, 도로부지 803㎡">
+              </button>
+              <h3>구적도</h3>
+              <p>경기도 파주시 월롱면 위전리 44-39번지 외 · S=1:600 · 건축부지 10필지 4,125㎡(1,247.8평) · 도로부지 803㎡(242.9평).</p>
+              <div><button class="link-btn" type="button" data-plan="parcel">도면 크게 보기</button></div>
+            </article>
+          </div>
+          <p class="small-note">도면은 참고용이며, 정확한 지적선 및 면적은 지적측량 성과도에 따릅니다. 공사 시공 전 반드시 경계측량을 실시합니다.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -834,40 +863,10 @@
     </div>
   </section>
 
-  <!-- ===================== 06 DRAWINGS ===================== -->
-  <section class="section section--soft" id="plans">
-    <div class="wrap">
-      <p class="section-label">06 — 도면 열람</p>
-      <h2>개발예정계획도 · 구적도</h2>
-      <p class="lede">사업의 기준이 되는 두 도면을 원본 그대로 확인하실 수 있습니다.</p>
-
-      <div class="drawing-grid">
-        <article class="drawing">
-          <button class="drawing-img" type="button" data-plan="dev" aria-label="개발예정계획도 크게 보기">
-            <img src="assets/plan-dev-thumb.jpg" width="900" height="900" alt="개발예정계획도 — 경기도 파주시 월롱면 위전리 일대, S=1:1,500, 개발예정지와 1·2차 사업부지, 등고선 25~70m 표기">
-          </button>
-          <h3>개발예정계획도</h3>
-          <p>경기도 파주시 월롱면 위전리 일대 · S=1:1,500 · 수이엔씨타운플래닝주식회사. 개발예정지와 1·2차 사업부지, 등고선 25.0~70.0m를 확인할 수 있습니다.</p>
-          <div><button class="link-btn" type="button" data-plan="dev">도면 크게 보기</button></div>
-        </article>
-
-        <article class="drawing">
-          <button class="drawing-img" type="button" data-plan="parcel" aria-label="구적도 크게 보기">
-            <img src="assets/plan-parcel-thumb.jpg" width="900" height="900" alt="구적도 — 경기도 파주시 월롱면 위전리 44-39번지 외, S=1:600, 건축부지 10필지 4,125㎡, 도로부지 803㎡">
-          </button>
-          <h3>구적도</h3>
-          <p>경기도 파주시 월롱면 위전리 44-39번지 외 · S=1:600 · 건축부지 10필지 4,125㎡(1,247.8평) · 도로부지 803㎡(242.9평).</p>
-          <div><button class="link-btn" type="button" data-plan="parcel">도면 크게 보기</button></div>
-        </article>
-      </div>
-      <p class="small-note">도면은 참고용이며, 정확한 지적선 및 면적은 지적측량 성과도에 따릅니다. 공사 시공 전 반드시 경계측량을 실시합니다.</p>
-    </div>
-  </section>
-
-  <!-- ===================== 07 CONTACT ===================== -->
+  <!-- ===================== 06 CONTACT ===================== -->
   <section class="section contact" id="contact">
     <div class="wrap">
-      <p class="section-label">07 — 상담 · 문의</p>
+      <p class="section-label">06 — 상담 · 문의</p>
       <h2>상담은 전화 한 통이면 충분합니다.</h2>
       <p class="lede">관심 필지, 방문 일정, 주택 옵션까지 편하게 문의해 주세요. 전화·문자·메일 모두 가능합니다.</p>
 

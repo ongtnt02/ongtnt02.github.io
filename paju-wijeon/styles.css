@@ -406,6 +406,52 @@ h2 {
 .gallery figcaption { margin-top: 12px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
 .gallery figcaption b { font-weight: 500; color: var(--ink-soft); }
 
+/* ---------- Vision: 개발 예상 진행 · 계획도 정합 구상 ---------- */
+.vision-progress {
+  margin-top: clamp(56px, 6.5vw, 96px);
+  padding-top: clamp(26px, 3vw, 42px);
+  border-top: 1px solid var(--ink);
+}
+.vision-progress-head { max-width: 70ch; }
+.vision-progress-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0 0 14px;
+  font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--green);
+}
+.vision-progress-label::before { content: ""; width: 22px; height: 1px; background: var(--green); }
+.vision-progress h3 {
+  margin: 0 0 16px;
+  font-size: clamp(21px, 2.4vw, 30px); font-weight: 500;
+  line-height: 1.5; letter-spacing: -0.02em;
+}
+.vision-progress .lede { font-size: clamp(14.5px, 1.25vw, 16px); line-height: 1.85; }
+.vision-progress .lede strong { color: var(--ink); font-weight: 500; }
+
+.plan-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(22px, 3vw, 40px) clamp(18px, 2.8vw, 36px);
+  margin-top: clamp(30px, 3.6vw, 48px);
+  align-items: start;
+}
+.plan-card { margin: 0; }
+.plan-zoom {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; aspect-ratio: 9 / 16; padding: 0;
+  border: 1px solid var(--line); background: #E7E1D3;
+  overflow: hidden; cursor: zoom-in;
+}
+.plan-zoom img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.6s ease; }
+.plan-card:hover .plan-zoom img, .plan-zoom:focus-visible img { transform: scale(1.02); }
+.plan-zoom:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.plan-card figcaption { margin-top: 13px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.plan-card figcaption b { display: block; margin-bottom: 3px; font-weight: 500; font-size: 13.5px; color: var(--ink); letter-spacing: -0.01em; }
+.plan-note {
+  display: block; margin-top: 6px;
+  font-size: 11.5px; letter-spacing: 0.01em; color: var(--green);
+}
+.vision-progress > .small-note { max-width: 78ch; margin-top: clamp(22px, 2.6vw, 32px); }
+
 /* ---------- Models ---------- */
 .model-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -434,6 +480,44 @@ h2 {
   transition: border-color 0.2s;
 }
 .link-btn:hover { border-bottom-color: var(--green); }
+
+/* ---------- Bukyung Aria intro ---------- */
+.aria-intro {
+  margin-top: clamp(36px, 4.5vw, 56px);
+  padding: clamp(26px, 3.4vw, 46px);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  border-top: 2px solid var(--green);
+}
+.aria-intro-head {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 56px); align-items: end;
+}
+.aria-eyebrow {
+  margin: 0 0 12px;
+  font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green);
+}
+.aria-intro h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 32px); font-weight: 500;
+  line-height: 1.5; letter-spacing: -0.02em;
+}
+.aria-intro-head > p { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); }
+.aria-points {
+  list-style: none; margin: clamp(26px, 3vw, 38px) 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 3.6vw, 52px);
+}
+.aria-point { padding: 18px 0 20px; border-top: 1px solid var(--line); }
+.aria-point-num {
+  display: block; font-size: 11px; letter-spacing: 0.14em; color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.aria-point h4 {
+  margin: 7px 0 6px; font-size: 16px; font-weight: 500;
+  letter-spacing: -0.015em; line-height: 1.5;
+}
+.aria-point p { margin: 0; font-size: 13.5px; line-height: 1.8; color: var(--ink-soft); }
+.aria-foot { margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--muted); }
 
 /* ---------- Drawings ---------- */
 .drawing-grid {
@@ -541,6 +625,7 @@ h2 {
   width: 100%; background: #fff; border: 1px solid var(--line-soft);
   margin: 4px 0 18px;
 }
+.modal-img--tall { width: auto; max-width: 100%; max-height: 76vh; margin: 4px auto 18px; display: block; background: #E7E1D3; }
 .modal-body { font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); }
 .modal-body p { margin: 0 0 10px; }
 .modal-body .price-line {
@@ -596,6 +681,7 @@ h2 {
   .lotmap svg { max-width: 400px; }
   .gallery-pair { gap: 16px; }
   .drawing-grid { grid-template-columns: 1fr; gap: 40px; }
+  .aria-intro-head { grid-template-columns: 1fr; align-items: start; }
 }
 
 @media (max-width: 620px) {
@@ -616,6 +702,10 @@ h2 {
   .model-grid { grid-template-columns: 1fr; gap: 36px; }
   .model-desc { min-height: 0; }
   .gallery-pair { grid-template-columns: 1fr; }
+  .plan-grid { grid-template-columns: 1fr; gap: 28px; }
+  .plan-zoom { aspect-ratio: auto; }
+  .plan-zoom img { height: auto; max-height: 88vh; }
+  .aria-points { grid-template-columns: 1fr; }
   .inquiry-form .form-grid { grid-template-columns: 1fr; gap: 22px; }
   .result-row { font-size: 13.5px; }
   .seg { display: flex; width: 100%; }

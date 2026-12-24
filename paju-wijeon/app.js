@@ -291,6 +291,56 @@
     });
   });
 
+  /* ---------- vision plan zoom (v3 조감도·가분할·오버레이) ---------- */
+  var ZOOMS = {
+    "masterplan-45deg": {
+      eyebrow: "개발 예상 진행 · 계획도 정합 구상",
+      title: "45° 사선 조감도",
+      meta: "AI 콘셉트 조감도 · 실제 측량·인허가 도면과 다를 수 있음",
+      img: "assets/masterplan-45deg.jpg",
+      alt: "45도 사선에서 내려다본 파주 위전리 마스터플랜 AI 콘셉트 조감도",
+      body: "<p>개발예정계획도 경계에 위성 지형을 정합해, 시범 10필지(1차·구적도)와 확장 21필지(2차 사업부지·개발예정지 구상)에 부경아리아 모듈러 모델을 배치하고 도로를 모두 연결한 구상입니다.</p><p class=\"small-note\">AI 콘셉트 조감도이며 실제 측량·인허가 도면과 다를 수 있습니다. 경계·도로·필지 수는 도면 판독값에 따른 구상입니다.</p>"
+    },
+    "masterplan-topdown": {
+      eyebrow: "개발 예상 진행 · 계획도 정합 구상",
+      title: "90° 수직 정사 조감도",
+      meta: "AI 콘셉트 조감도 · 실제 측량·인허가 도면과 다를 수 있음",
+      img: "assets/masterplan-topdown.jpg",
+      alt: "90도 수직 정사로 내려다본 파주 위전리 마스터플랜 AI 콘셉트 조감도",
+      body: "<p>같은 구상을 위에서 수직으로 내려다본 모습입니다. 기존 마을길과 44-312 진입로, 계곡부 순환도로, 남북 본선도로가 하나로 이어집니다.</p><p class=\"small-note\">AI 콘셉트 조감도이며 실제 측량·인허가 도면과 다를 수 있습니다.</p>"
+    },
+    "masterplan-draft": {
+      eyebrow: "개발 예상 진행 · 계획도 정합 구상",
+      title: "가분할 · 도로망 드래프트",
+      meta: "AI 콘셉트 구상도 · 실제 측량·인허가 도면과 다를 수 있음",
+      img: "assets/masterplan-draft.jpg",
+      alt: "시범 10필지와 확장 21필지의 가분할 및 도로 연결, 모델 배치를 표시한 드래프트 평면도",
+      body: "<p>남쪽 ①~⑩ 10필지가 시범 10필지(1차·구적도), 북쪽·계곡부의 W1~W6·E1~E7·B1~B8 21필지가 확장 필지(2차 사업부지·개발예정지 구상)입니다. 필지별 모델과 도로망(총 연장 약 847m, 폭 5.0~5.7m)을 표시했습니다.</p><p class=\"small-note\">도로 전 구간이 하나로 연결되고 31개 필지가 모두 도로에 접하도록 그린 구상이며, 실제 측량·인허가 도면과 다를 수 있습니다.</p>"
+    },
+    "masterplan-overlay": {
+      eyebrow: "개발 예상 진행 · 계획도 정합 구상",
+      title: "계획도 · 위성 정합 검수",
+      meta: "AI 콘셉트 정합 이미지 · 실제 측량·인허가 도면과 다를 수 있음",
+      img: "assets/masterplan-overlay.jpg",
+      alt: "개발예정계획도를 위성 지형에 겹쳐 경계 정합을 확인한 오버레이 이미지",
+      body: "<p>개발예정계획도(수이엔씨타운플래닝주식회사, S=1:1,500)를 위성 지형에 겹쳐 경계 정합을 확인한 검수 이미지입니다. 붉은 주황 영역이 계획도상 개발예정지, 짙은 녹색 띠가 녹지띠입니다.</p><p class=\"small-note\">위성 영상만으로 지형 정합을 독립 검증한 것은 아니며, 정확한 지적경계·면적은 지적측량 성과도와 인허가 도서로 확정됩니다.</p>"
+    }
+  };
+
+  $all("[data-zoom]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var z = ZOOMS[btn.getAttribute("data-zoom")];
+      if (!z) return;
+      openModal(
+        '<p class="modal-eyebrow">' + z.eyebrow + "</p>" +
+        '<h3 class="modal-title" id="modal-title">' + z.title + "</h3>" +
+        '<p class="modal-meta">' + z.meta + "</p>" +
+        '<img class="modal-img modal-img--tall" src="' + z.img + '" alt="' + z.alt + '">' +
+        '<div class="modal-body">' + z.body + "</div>"
+      );
+    });
+  });
+
   /* ---------- inquiry mailto ---------- */
   var form = $("#inquiry-form");
   if (form) {

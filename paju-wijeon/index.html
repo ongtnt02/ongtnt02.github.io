@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261224c">
+<link rel="stylesheet" href="styles.css?v=20261224d">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LNP979JDDR"></script>
@@ -189,7 +189,7 @@
           </div>
           <div class="overview-row">
             <dt>주택</dt>
-            <dd>부경아리아 모듈러 주택 9개 모델 · NEST 12 6,500만 원 (나머지 8개 모델은 상담 시 안내)</dd>
+            <dd>부경아리아 모듈러 주택 11개 모델 · NEST 12 6,500만 원 (나머지 10개 모델은 상담 시 안내)</dd>
           </div>
           <div class="overview-row">
             <dt>가격</dt>
@@ -570,7 +570,9 @@
               <option value="forest12">FOREST 12/13.5 · 복층 · 주택가 상담 시 안내</option>
               <option value="luna15">LUNA 15/17 · 15·17평형 · 주택가 상담 시 안내</option>
               <option value="lunahigh19">LUNA HIGH 19/21 · 복층 · 주택가 상담 시 안내</option>
+              <option value="prime20">PRIME 20 · 20평형 · 주택가 상담 시 안내</option>
               <option value="prime24">PRIME 24 · 24평형 · 주택가 상담 시 안내</option>
+              <option value="luna24">LUNA 24 · 24평형 복층 · 주택가 상담 시 안내</option>
               <option value="frame27">FRAME 27 · 27평형 복층 · 주택가 상담 시 안내</option>
             </select>
           </div>
@@ -584,7 +586,7 @@
               <span class="v" id="r-total">2억 5,473만 원</span>
             </div>
           </div>
-          <p class="small-note" id="model-hint">1평 = 3.3058㎡, 토지 160만 원/평 기준입니다. 도로지분은 도로부지 803㎡를 10필지에 균등 배분한 24.3평 기준이며, NEST 12 외 8개 모델의 주택가는 상담 시 안내드립니다. 부대토목비·인허가 비용 등 세부 조건도 상담 시 안내드립니다.</p>
+          <p class="small-note" id="model-hint">1평 = 3.3058㎡, 토지 160만 원/평 기준입니다. 도로지분은 도로부지 803㎡를 10필지에 균등 배분한 24.3평 기준이며, NEST 12 외 10개 모델의 주택가는 상담 시 안내드립니다. 부대토목비·인허가 비용 등 세부 조건도 상담 시 안내드립니다.</p>
         </div>
       </div>
 
@@ -736,7 +738,7 @@
   <section class="section" id="models">
     <div class="wrap">
       <p class="section-label">05 — 모델 라인업</p>
-      <h2>부경아리아 모듈러 라인업 9종</h2>
+      <h2>부경아리아 모듈러 라인업 11종</h2>
       <p class="lede">10평형부터 27평형 복층까지, 대지와 생활 방식에 맞게 선택할 수 있습니다. 카드를 누르면 모델별 평면도와 구성을 볼 수 있습니다.</p>
 
       <!-- 부경아리아 프리미엄 모듈러 주택 소개 -->
@@ -878,6 +880,18 @@
         </article>
 
         <article class="model-card">
+          <button class="model-thumb" type="button" data-model="prime20" aria-label="PRIME 20 평면도와 구성 보기">
+            <img src="assets/model-prime20.jpg" width="960" height="720" alt="PRIME 20 프라임 20평 모듈러 주택 외관 렌더 — 저녁 조명이 켜진 단층 모듈러 하우스의 통창과 우드 슬랫 외관">
+          </button>
+          <div class="model-info">
+            <div class="model-tag"><span>20평형</span><span class="price">주택가 상담 시 안내</span></div>
+            <h3 class="model-name">PRIME 20</h3>
+            <p class="model-desc">단층 20평형으로 거실·주방·다용도실과 침실 2개, 욕실을 갖춘 실용적인 모델입니다.</p>
+            <div class="model-foot"><button class="link-btn" type="button" data-model="prime20">평면도·구성 보기</button></div>
+          </div>
+        </article>
+
+        <article class="model-card">
           <button class="model-thumb" type="button" data-model="prime24" aria-label="PRIME 24 평면도와 구성 보기">
             <img src="assets/model-prime24.jpg" width="960" height="739" alt="PRIME 24 프라임 24평 모듈러 주택 외관 렌더 — 벚꽃 아래 단정한 24평 모듈러 하우스">
           </button>
@@ -886,6 +900,18 @@
             <h3 class="model-name">PRIME 24</h3>
             <p class="model-desc">자연의 감성을 담아, 툭 트인 채광으로 사계절 내내 쾌적한 공간의 모델입니다.</p>
             <div class="model-foot"><button class="link-btn" type="button" data-model="prime24">평면도·구성 보기</button></div>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <button class="model-thumb" type="button" data-model="luna24" aria-label="LUNA 24 평면도와 구성 보기">
+            <img src="assets/model-luna24.jpg" width="960" height="720" alt="LUNA 24 루나 24평 복층 모듈러 주택 외관 렌더 — 들판 앞 통창과 데크가 있는 모듈러 하우스">
+          </button>
+          <div class="model-info">
+            <div class="model-tag"><span>24평형 복층</span><span class="price">주택가 상담 시 안내</span></div>
+            <h3 class="model-name">LUNA 24</h3>
+            <p class="model-desc">1층에 거실·주방·다용도실·욕실 2개와 침실, 복층에 침실과 창고를 둔 24평형 모델입니다.</p>
+            <div class="model-foot"><button class="link-btn" type="button" data-model="luna24">평면도·구성 보기</button></div>
           </div>
         </article>
 
@@ -990,6 +1016,6 @@
   </div>
 </div>
 
-<script src="app.js?v=20261224a"></script>
+<script src="app.js?v=20261224d"></script>
 </body>
 </html>

@@ -1,30 +1,17 @@
 /* ==========================================================================
    파주 위전리 전원마을 — 인터랙션
-   - 10필지 예상가 계산기 (순수 건축부지 / 도로지분 포함, 모델 선택)
+   - 관심 필지 · 모델 선택 (가격은 상담 시 안내)
    - 모델 평면도 · 도면 모달
    - 메일 문의 (mailto)
    ========================================================================== */
 (function () {
   "use strict";
 
-  var PYEONG = 3.305785;          // 1평 = 3.305785㎡
-  var LAND_PER_PYEONG = 1600000;   // 토지 160만 원/평
-  var ROAD_TOTAL_SQM = 803;        // 도로부지 803㎡ (242.9평)
-  var ROAD_SHARE_SQM = ROAD_TOTAL_SQM / 10; // 80.3㎡ = 24.29평
-
   var CIRCLED = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
 
   var PARCELS = [
-    { id: 1, comp: "44-313 450 + 44-39 2", sqm: 452 },
-    { id: 2, comp: "44-195 352 + 44-309 36", sqm: 388 },
-    { id: 3, comp: "44-309 21 + 44-195 371", sqm: 392 },
-    { id: 4, comp: "44-195 388 + 44-309 4", sqm: 392 },
-    { id: 5, comp: "44-195 392", sqm: 392 },
-    { id: 6, comp: "44-39 429", sqm: 429 },
-    { id: 7, comp: "44-39 429", sqm: 429 },
-    { id: 8, comp: "44-39 429", sqm: 429 },
-    { id: 9, comp: "44-39 430", sqm: 430 },
-    { id: 10, comp: "44-39 392", sqm: 392 }
+    { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 },
+    { id: 6 }, { id: 7 }, { id: 8 }, { id: 9 }, { id: 10 }
   ];
 
   var MODELS = {
@@ -54,7 +41,7 @@
       size: "단독 12.00 × 3.50m",
       config: "거실 · 주방 · 방1 · 화장실 · 다용도실",
       desc: "자연스러운 곡선이 자연과 어우러져 전체적인 분위기가 조화로운 모델입니다.",
-      price: 65000000
+      price: null
     },
     forest12: {
       name: "FOREST 12/13.5", pyeong: "12·13.5평형 복층", slug: "forest12",
@@ -107,77 +94,29 @@
     }
   };
 
-  var state = { lot: 3, includeRoad: false, model: "nest12" };
+  var state = { lot: 3, model: "nest12" };
 
   /* ---------- helpers ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  function fmtWon(won) {
-    var man = Math.round(won / 10000);
-    if (man < 10000) return man.toLocaleString("ko-KR") + "만 원";
-    var eok = Math.floor(man / 10000);
-    var rem = man - eok * 10000;
-    if (rem === 0) return eok + "억 원";
-    return eok + "억 " + rem.toLocaleString("ko-KR") + "만 원";
-  }
-
-  function pyOf(sqm) { return sqm / PYEONG; }
-  function round1(n) { return Math.round(n * 10) / 10; }
-  function round1Str(n) { return round1(n).toFixed(1); }
-  function landCost(sqm) { return Math.round(pyOf(sqm) * LAND_PER_PYEONG / 10000) * 10000; }
-
   /* ---------- calculator ---------- */
   var elLabel = $("#selected-lot-label");
-  var elComp = $("#selected-lot-comp");
-  var elArea = $("#r-area");
-  var elLand = $("#r-land");
-  var elHouse = $("#r-house");
-  var elTotal = $("#r-total");
-  var elModelHint = $("#model-hint");
+  var elLot = $("#r-lot");
+  var elModel = $("#r-model");
 
   function render() {
     var p = PARCELS[state.lot - 1];
     var m = MODELS[state.model];
-    var sqm = p.sqm + (state.includeRoad ? ROAD_SHARE_SQM : 0);
-    var py = pyOf(sqm);
-    var land = landCost(sqm);
-    var houseText = m.price ? m.name + " · " + fmtWon(m.price) : m.name + " · 주택가 상담 시 안내";
 
-    elLabel.textContent = CIRCLED[p.id] + "번 필지";
-    elComp.textContent = "지번 구성 · 월롱면 위전리 " + p.comp;
-
-    if (state.includeRoad) {
-      elArea.innerHTML = round1Str(py) + "평 <small>건축 " + p.sqm + "㎡ + 도로 " + round1Str(ROAD_SHARE_SQM) + "㎡</small>";
-    } else {
-      elArea.innerHTML = round1Str(py) + "평 <small>" + p.sqm + "㎡</small>";
-    }
-    elLand.textContent = fmtWon(land);
-    elHouse.textContent = houseText;
-
-    if (m.price) {
-      elTotal.innerHTML = fmtWon(land + m.price) + "<small>토지대 + " + m.name + " " + fmtWon(m.price) + "</small>";
-    } else {
-      elTotal.innerHTML = fmtWon(land) + "<small>토지대 기준 · " + m.name + " 주택가 상담 시 안내</small>";
-    }
-
-    if (elModelHint) {
-      if (!m.price) {
-        elModelHint.textContent = "1평 = 3.3058㎡, 토지 160만 원/평 기준입니다. " + m.name + "의 주택가는 상담 시 안내드리며, 위 금액은 토지대입니다. 도로지분은 도로부지 803㎡를 10필지에 균등 배분한 24.3평 기준입니다.";
-      } else {
-        elModelHint.textContent = "1평 = 3.3058㎡, 토지 160만 원/평 기준입니다. 도로지분은 도로부지 803㎡를 10필지에 균등 배분한 24.3평 기준이며, NEST 12 외 10개 모델의 주택가는 상담 시 안내드립니다. 부대토목비·인허가 비용 등 세부 조건도 상담 시 안내드립니다.";
-      }
-    }
+    if (elLabel) elLabel.textContent = CIRCLED[p.id] + "번 필지";
+    if (elLot) elLot.textContent = CIRCLED[p.id] + "번 필지";
+    if (elModel) elModel.textContent = m.name + " · " + m.pyeong;
 
     $all(".lotmap .lot").forEach(function (g) {
       var sel = Number(g.getAttribute("data-lot")) === state.lot;
       g.classList.toggle("is-selected", sel);
       g.setAttribute("aria-pressed", sel ? "true" : "false");
-    });
-    $all("#parcel-table tbody tr").forEach(function (tr) {
-      var sel = Number(tr.getAttribute("data-lot")) === state.lot;
-      tr.classList.toggle("is-selected", sel);
-      tr.setAttribute("aria-selected", sel ? "true" : "false");
     });
   }
 
@@ -192,20 +131,6 @@
         e.preventDefault();
         selectLot(Number(g.getAttribute("data-lot")));
       }
-    });
-  });
-
-  $all("#parcel-table tbody tr").forEach(function (tr) {
-    tr.addEventListener("click", function () { selectLot(Number(tr.getAttribute("data-lot"))); });
-  });
-
-  $all(".seg button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      state.includeRoad = btn.getAttribute("data-road") === "true";
-      $all(".seg button").forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      render();
     });
   });
 
@@ -251,9 +176,7 @@
     btn.addEventListener("click", function () {
       var m = MODELS[btn.getAttribute("data-model")];
       if (!m) return;
-      var priceHtml = m.price
-        ? '<div class="price-line"><span>분양가</span><strong>' + fmtWon(m.price) + "</strong></div>"
-        : '<div class="price-line"><span>주택가</span><strong>상담 시 안내</strong></div>';
+      var priceHtml = '<div class="price-line"><span>주택가</span><strong>상담 시 안내</strong></div>';
       openModal(
         '<p class="modal-eyebrow">부경아리아 모듈러 라인업</p>' +
         '<h3 class="modal-title" id="modal-title">' + m.name + "</h3>" +
@@ -266,7 +189,7 @@
         "<li><span>크기</span>" + m.size + "</li>" +
         "</ul>" +
         priceHtml +
-        '<p class="small-note" style="margin-top:14px;">평면도·사양은 부경아리아 공개 자료 기준이며, 옵션과 설치 조건에 따라 달라질 수 있습니다. 토지+주택 예상가는 위 계산기에서 확인하실 수 있습니다.</p>' +
+        '<p class="small-note" style="margin-top:14px;">평면도·사양은 부경아리아 공개 자료 기준이며, 옵션과 설치 조건에 따라 달라질 수 있습니다. 토지+주택 분양가는 상담 시 안내드립니다.</p>' +
         "</div>"
       );
     });
@@ -287,7 +210,7 @@
       meta: "경기도 파주시 월롱면 위전리 44-39번지 외 · S = 1:600 · 수이엔씨타운플래닝주식회사",
       img: "assets/plan-parcel.jpg",
       alt: "구적도 — 건축부지 10필지 4,125㎡, 도로부지 803㎡, 지적면적 및 부지면적 구적표",
-      body: "<p><strong>건축부지 10필지</strong> — 지목 전부 임(임야), 부지면적 합계 4,125㎡(1,247.8평). 필지별 면적은 388㎡(117.4평)에서 452㎡(136.7평)입니다.</p><p><strong>도로부지</strong> — 44-39(82), 44-232(86), 44-308(475), 44-311(20), 44-312(133), 44-313(7) 합계 803㎡(242.9평). 10필지에 균등 배분하면 필지당 80.3㎡(24.3평)입니다.</p><p class=\"small-note\">Note — 1. 공사 시공 전 필히 경계측량을 실시할 것. 2. 정확한 지적선 및 면적은 지적측량 성과도에 의함.</p>"
+      body: "<p><strong>건축부지 10필지</strong> — 지목 전부 임(임야), 부지면적 합계 4,125㎡(1,247.8평). 필지별 면적은 도면 구적표를 참고해 주세요.</p><p><strong>도로부지</strong> — 44-39(82), 44-232(86), 44-308(475), 44-311(20), 44-312(133), 44-313(7) 합계 803㎡(242.9평).</p><p class=\"small-note\">Note — 1. 공사 시공 전 필히 경계측량을 실시할 것. 2. 정확한 지적선 및 면적은 지적측량 성과도에 의함.</p>"
     }
   };
 

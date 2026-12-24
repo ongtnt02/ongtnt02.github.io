@@ -410,6 +410,12 @@ h2 {
 .parcel-table tbody tr.is-selected { background: var(--green-tint); }
 .parcel-table tbody tr.is-selected td:first-child { font-weight: 500; color: var(--green); }
 .parcel-table td.muted { color: var(--muted); }
+.spec-table { min-width: 0; }
+.spec-table tbody tr { cursor: default; }
+.spec-table tbody tr:hover { background: transparent; }
+.spec-table tbody tr.is-selected { background: transparent; }
+.spec-table td:first-child { white-space: nowrap; color: var(--ink-soft); width: 92px; }
+.spec-table td { white-space: normal; word-break: keep-all; vertical-align: top; line-height: 1.65; }
 .parcel-table tfoot td { border-bottom: 0; border-top: 1px solid var(--line); font-weight: 500; padding-top: 14px; }
 
 /* ---------- Gallery ---------- */
@@ -654,6 +660,14 @@ h2 {
   display: flex; justify-content: space-between; gap: 32px; align-items: flex-start;
   flex-wrap: wrap;
 }
+.footer-related {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+  margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line-soft);
+  font-size: 12px; line-height: 1.7; color: var(--muted);
+}
+.footer-related-title { color: var(--muted); font-weight: 500; margin-right: 2px; }
+.footer-related a { color: var(--ink-soft); text-decoration: none; }
+.footer-related a:hover { color: var(--green); text-decoration: underline; }
 .footer-brand { font-size: 16px; font-weight: 500; letter-spacing: 0.02em; }
 .footer-brand small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; margin-top: 4px; }
 .footer-legal { max-width: 68ch; font-size: 12.5px; line-height: 1.85; color: var(--muted); }

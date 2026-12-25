@@ -2,7 +2,7 @@
    아리아타운하우스 — 인터랙션
    - 관심 필지 · 모델 선택 (가격은 상담 시 안내)
    - 모델 평면도 · 도면 모달
-   - 메일 문의 (mailto)
+   - 문자 문의 (sms)
    ========================================================================== */
 (function () {
   "use strict";
@@ -278,7 +278,7 @@
     });
   });
 
-  /* ---------- inquiry mailto ---------- */
+  /* ---------- inquiry sms ---------- */
   var form = $("#inquiry-form");
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -301,9 +301,10 @@
         "문의 내용:",
         (msg || "(자유롭게 작성해 주세요)")
       ];
-      var href = "mailto:ongtnt02@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      var body = subject + "\n\n" + lines.slice(2).join("\n");
+      var href = "sms:+821044342616?body=" + encodeURIComponent(body);
       var note = $("#form-note");
-      if (note) note.textContent = "메일 앱을 여는 중입니다. 메일 앱이 열리지 않으면 ongtnt02@gmail.com 으로 직접 보내 주세요.";
+      if (note) note.textContent = "문자 앱을 여는 중입니다. 문자 앱이 열리지 않으면 010-4434-2616 으로 직접 보내 주세요.";
       window.location.href = href;
     });
   }

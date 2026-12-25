@@ -3,7 +3,7 @@
    - 앞쪽 전답·대지 34필지 선택 (구역·면적·평·특징 표시)
    - 뒤쪽 그린벨트 텃밭 필지 선택 (면적·구획·특징 표시)
    - 주택 타입(NEST 12 · LUNA 15·17) 사진·평면도 모달
-   - 메일 문의 (mailto)
+   - 문자 문의 (sms)
    ========================================================================== */
 (function () {
   "use strict";
@@ -294,7 +294,7 @@
     });
   });
 
-  /* ---------- 문의 메일 (mailto) ---------- */
+  /* ---------- 문자 문의 (sms) ---------- */
   var form = $("#inquiry-form");
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -317,9 +317,10 @@
         "문의 내용:",
         (msg || "(자유롭게 작성해 주세요)")
       ];
-      var href = "mailto:ongtnt02@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      var body = subject + "\n\n" + lines.slice(2).join("\n");
+      var href = "sms:+821044342616?body=" + encodeURIComponent(body);
       var note = $("#form-note");
-      if (note) note.textContent = "메일 앱을 여는 중입니다. 메일 앱이 열리지 않으면 ongtnt02@gmail.com 으로 직접 보내 주세요.";
+      if (note) note.textContent = "문자 앱을 여는 중입니다. 문자 앱이 열리지 않으면 010-4434-2616 으로 직접 보내 주세요.";
       window.location.href = href;
     });
   }

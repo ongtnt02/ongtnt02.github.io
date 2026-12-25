@@ -881,3 +881,30 @@ h2 {
   .gallery-quad img { aspect-ratio: 4 / 3; }
   .gallery-plots { column-count: 1; }
 }
+
+/* ---------- 주력 단지 34필지 배치도 (2026-12-25 재편) ---------- */
+.lotmap--front svg { max-width: 560px; }
+.lotmap--front .lot .lot-shape { fill: #E8F0DE; stroke: #A9BD99; stroke-width: 1.4; }
+.lotmap--front .lot:nth-of-type(even) .lot-shape { fill: #E1EBD4; }
+.lotmap--front .lot:hover .lot-shape,
+.lotmap--front .lot:focus-visible .lot-shape { fill: #CBDDBB; stroke: var(--green); }
+.lotmap--front .lot--special .lot-shape { fill: #F6E2C8; stroke: #C99A5B; }
+.lotmap--front .lot.is-selected .lot-shape { fill: var(--green); stroke: var(--green-deep); stroke-width: 2; }
+.lotmap--front .lot-num { font-size: 22px; font-weight: 500; fill: #2E3A2A; }
+.lotmap--front .lot.is-selected .lot-num { fill: var(--cream); }
+.lotmap .stream { fill: #BFD8EE; opacity: 0.55; }
+.lotmap .access-road { fill: #F0D9B5; stroke: #B08A56; stroke-width: 1; }
+.lotmap .bridge { fill: #CFC9BA; stroke: #666; stroke-width: 1.2; }
+.lotmap .map-label { font-size: 15px; fill: #6E6A5E; letter-spacing: 0.03em; }
+.lotmap .map-label--block { font-size: 17px; font-weight: 500; fill: var(--green); }
+.lotmap .north { font-size: 12px; fill: #8C887B; text-anchor: middle; letter-spacing: 0.14em; }
+.fp-table { min-width: 640px; }
+.fp-table td:nth-child(5) { text-align: left; color: var(--muted); white-space: normal; }
+.fp-table tbody tr.is-special td { background: rgba(201, 154, 91, 0.08); }
+.fp-table tbody tr.is-special.is-selected td { background: var(--green-tint); }
+.fp-table tbody tr.is-selected td:first-child { font-weight: 500; color: var(--green); }
+.panel .small-note { margin-top: 16px; }
+@media (max-width: 860px) {
+  .lotmap--front svg { max-width: 520px; }
+  .fp-table { min-width: 560px; }
+}

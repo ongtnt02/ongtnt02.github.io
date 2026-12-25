@@ -1,6 +1,7 @@
 /* ==========================================================================
-   양평 목왕리 텃밭·세컨하우스 — 인터랙션
-   - 텃밭 필지 선택 (면적·구획·특징 표시)
+   양평 목왕리 전원주택단지 — 인터랙션
+   - 앞쪽 전답·대지 34필지 선택 (구역·면적·평·특징 표시)
+   - 뒤쪽 그린벨트 텃밭 필지 선택 (면적·구획·특징 표시)
    - 모델 평면도 모달
    - 메일 문의 (mailto)
    ========================================================================== */
@@ -93,7 +94,45 @@
     }
   };
 
-  var state = { parcel: "652" };
+  /* 앞쪽 전답·대지 34필지 (가분할 면적표, 개략치 ±10%) */
+  var FRONT = {
+    1: { block: "C구역 · 상단", area: "315㎡", pyeong: "95.4평", note: "" },
+    2: { block: "C구역 · 상단", area: "272㎡", pyeong: "82.4평", note: "" },
+    3: { block: "C구역 · 상단", area: "272㎡", pyeong: "82.4평", note: "" },
+    4: { block: "C구역 · 상단", area: "315㎡", pyeong: "95.4평", note: "" },
+    5: { block: "A구역 · 북측", area: "302㎡", pyeong: "91.3평", note: "" },
+    6: { block: "A구역 · 북측", area: "302㎡", pyeong: "91.3평", note: "" },
+    7: { block: "A구역 · 북측", area: "264㎡", pyeong: "79.7평", note: "" },
+    8: { block: "A구역 · 북측", area: "302㎡", pyeong: "91.3평", note: "" },
+    9: { block: "A구역 · 북측", area: "264㎡", pyeong: "79.7평", note: "" },
+    10: { block: "A구역 · 북측", area: "302㎡", pyeong: "91.3평", note: "" },
+    11: { block: "A구역 · 북측", area: "264㎡", pyeong: "79.7평", note: "" },
+    12: { block: "A구역 · 북측", area: "264㎡", pyeong: "79.7평", note: "" },
+    13: { block: "A구역 · 북측", area: "616㎡", pyeong: "186.3평", note: "1차 허가 대지(651-1) · 단독주택 1동(연면적 99.22㎡)·진출입로 384㎡ 허가 · 모델하우스 겸용 계획" },
+    14: { block: "A구역 · 북측", area: "264㎡", pyeong: "79.7평", note: "" },
+    15: { block: "A구역 · 북측", area: "250㎡", pyeong: "75.6평", note: "1차 진출입로 인접" },
+    16: { block: "A구역 · 북측", area: "264㎡", pyeong: "79.7평", note: "1차 진출입로 인접" },
+    17: { block: "A구역 · 북측", area: "250㎡", pyeong: "75.6평", note: "1차 진출입로 인접" },
+    18: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "교량·진출입로 인접" },
+    19: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "" },
+    20: { block: "B구역 · 남측", area: "305㎡", pyeong: "92.3평", note: "662-1 자리" },
+    21: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "" },
+    22: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "" },
+    23: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "" },
+    24: { block: "B구역 · 남측", area: "305㎡", pyeong: "92.3평", note: "" },
+    25: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "" },
+    26: { block: "B구역 · 남측", area: "305㎡", pyeong: "92.3평", note: "" },
+    27: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "" },
+    28: { block: "B구역 · 남측", area: "305㎡", pyeong: "92.3평", note: "" },
+    29: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "" },
+    30: { block: "B구역 · 남측", area: "305㎡", pyeong: "92.3평", note: "" },
+    31: { block: "B구역 · 남측", area: "280㎡", pyeong: "84.7평", note: "" },
+    32: { block: "B구역 · 남측", area: "305㎡", pyeong: "92.3평", note: "" },
+    33: { block: "B구역 · 남측", area: "305㎡", pyeong: "92.3평", note: "" },
+    34: { block: "B구역 · 남측", area: "305㎡", pyeong: "92.3평", note: "" }
+  };
+
+  var state = { parcel: "652", front: 13 };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -120,12 +159,12 @@
     if (elPer) elPer.innerHTML = p.per + "<small>면적은 개략치(±10%)</small>";
     if (elNote) elNote.textContent = "특징: " + p.note + ". 필지별 소유 구분·분할 조건·분양가는 상담 시 안내드립니다.";
 
-    $all(".lotmap .lot").forEach(function (g) {
+    $all(".lotmap--garden .lot").forEach(function (g) {
       var sel = g.getAttribute("data-parcel") === state.parcel;
       g.classList.toggle("is-selected", sel);
       g.setAttribute("aria-pressed", sel ? "true" : "false");
     });
-    $all(".parcel-table tbody tr").forEach(function (tr) {
+    $all(".parcel-table[data-table=\"garden\"] tbody tr").forEach(function (tr) {
       tr.classList.toggle("is-selected", tr.getAttribute("data-parcel") === state.parcel);
     });
   }
@@ -134,7 +173,7 @@
     if (PARCELS[id]) { state.parcel = id; render(); }
   }
 
-  $all(".lotmap .lot").forEach(function (g) {
+  $all(".lotmap--garden .lot").forEach(function (g) {
     g.addEventListener("click", function () { selectParcel(g.getAttribute("data-parcel")); });
     g.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
@@ -143,8 +182,56 @@
       }
     });
   });
-  $all(".parcel-table tbody tr").forEach(function (tr) {
+  $all(".parcel-table[data-table=\"garden\"] tbody tr").forEach(function (tr) {
     tr.addEventListener("click", function () { selectParcel(tr.getAttribute("data-parcel")); });
+  });
+
+  /* ---------- 앞쪽 34필지 선택 ---------- */
+  var fpLabel = $("#fp-label");
+  var fpComp = $("#fp-comp");
+  var fpNum = $("#fp-num");
+  var fpBlock = $("#fp-block");
+  var fpArea = $("#fp-area");
+  var fpPyeong = $("#fp-pyeong");
+  var fpNote = $("#fp-note");
+
+  function renderFront() {
+    var f = FRONT[state.front];
+    if (!f) return;
+    if (fpLabel) fpLabel.textContent = state.front + "번 필지";
+    if (fpComp) fpComp.textContent = f.block + " · " + f.area + " · " + f.pyeong;
+    if (fpNum) fpNum.textContent = String(state.front);
+    if (fpBlock) fpBlock.textContent = f.block;
+    if (fpArea) fpArea.textContent = f.area;
+    if (fpPyeong) fpPyeong.innerHTML = f.pyeong + "<small>면적은 개략치(±10%)</small>";
+    if (fpNote) fpNote.textContent = "특징: " + (f.note ? f.note + ". " : "") + "면적은 개략치(±10%)이며, 필지별 분양 조건·가격은 상담 시 안내드립니다.";
+
+    $all(".lotmap--front .lot").forEach(function (g) {
+      var sel = g.getAttribute("data-fp") === String(state.front);
+      g.classList.toggle("is-selected", sel);
+      g.setAttribute("aria-pressed", sel ? "true" : "false");
+    });
+    $all(".fp-table tbody tr").forEach(function (tr) {
+      tr.classList.toggle("is-selected", tr.getAttribute("data-fp") === String(state.front));
+    });
+  }
+
+  function selectFront(n) {
+    n = parseInt(n, 10);
+    if (FRONT[n]) { state.front = n; renderFront(); }
+  }
+
+  $all(".lotmap--front .lot").forEach(function (g) {
+    g.addEventListener("click", function () { selectFront(g.getAttribute("data-fp")); });
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectFront(g.getAttribute("data-fp"));
+      }
+    });
+  });
+  $all(".fp-table tbody tr").forEach(function (tr) {
+    tr.addEventListener("click", function () { selectFront(tr.getAttribute("data-fp")); });
   });
 
   /* ---------- 모달 ---------- */
@@ -193,7 +280,7 @@
         "<li><span>크기</span>" + m.size + "</li>" +
         "</ul>" +
         '<div class="price-line"><span>주택가</span><strong>상담 시 안내</strong></div>' +
-        '<p class="small-note" style="margin-top:14px;">평면도·사양은 부경아리아 공개 자료 기준이며, 옵션과 설치 조건에 따라 달라질 수 있습니다. 현재 이 땅은 개발제한구역·상수원보호구역으로 주택을 지을 수 없으며, 모델 소개는 인허가 여건이 갖춰질 경우를 위한 상담용입니다.</p>' +
+        '<p class="small-note" style="margin-top:14px;">평면도·사양은 부경아리아 공개 자료 기준이며, 옵션과 설치 조건에 따라 달라질 수 있습니다. 대지에 지을 수 있는 용도·규모는 관계 법령과 인허가 기준에 따르며, 필지별 건축 가능 범위는 상담 시 안내합니다.</p>' +
         "</div>"
       );
     });
@@ -210,9 +297,9 @@
       var date = ($("#f-date").value || "").trim();
       var msg = ($("#f-msg").value || "").trim();
 
-      var subject = "[양평 목왕리 텃밭·세컨하우스] 문의" + (name !== "성함 미입력" ? " — " + name : "") + (lot !== "미정" ? " · " + lot : "");
+      var subject = "[양평 목왕리 전원주택단지] 문의" + (name !== "성함 미입력" ? " — " + name : "") + (lot !== "미정" ? " · " + lot : "");
       var lines = [
-        "안녕하세요, 양평 목왕리 텃밭·세컨하우스에 문의드립니다.",
+        "안녕하세요, 양평 목왕리 전원주택단지에 문의드립니다.",
         "",
         "성함: " + name,
         "연락처: " + phone,
@@ -230,4 +317,5 @@
   }
 
   render();
+  renderFront();
 })();

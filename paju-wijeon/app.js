@@ -278,36 +278,6 @@
     });
   });
 
-  /* ---------- inquiry sms ---------- */
-  var form = $("#inquiry-form");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = ($("#f-name").value || "").trim() || "성함 미입력";
-      var phone = ($("#f-phone").value || "").trim() || "연락처 미입력";
-      var lot = $("#f-lot").value;
-      var date = ($("#f-date").value || "").trim();
-      var msg = ($("#f-msg").value || "").trim();
-
-      var subject = "[아리아타운하우스] 문의" + (name !== "성함 미입력" ? " — " + name : "") + (lot !== "미정" ? " · " + lot + "번 필지" : "");
-      var lines = [
-        "안녕하세요, 아리아타운하우스에 문의드립니다.",
-        "",
-        "성함: " + name,
-        "연락처: " + phone,
-        "관심 필지: " + (lot === "미정" ? "미정 · 상담 후 결정" : lot + "번 필지"),
-        "방문 희망일: " + (date || "미정"),
-        "",
-        "문의 내용:",
-        (msg || "(자유롭게 작성해 주세요)")
-      ];
-      var body = subject + "\n\n" + lines.slice(2).join("\n");
-      var href = "sms:+821044342616?body=" + encodeURIComponent(body);
-      var note = $("#form-note");
-      if (note) note.textContent = "문자 앱을 여는 중입니다. 문자 앱이 열리지 않으면 010-4434-2616 으로 직접 보내 주세요.";
-      window.location.href = href;
-    });
-  }
 
   /* ---------- init ---------- */
   render();

@@ -920,7 +920,7 @@
     <div class="wrap">
       <p class="section-label">06 — 상담 · 문의</p>
       <h2>상담은 전화 한 통이면 충분합니다.</h2>
-      <p class="lede">관심 필지, 방문 일정, 주택 옵션까지 편하게 문의해 주세요. 전화·문자 모두 가능합니다.</p>
+      <p class="lede">관심 필지, 방문 일정, 주택 옵션까지 편하게 문의해 주세요. 전화·문자·온라인 문의 모두 가능합니다.</p>
 
       <div class="contact-grid">
         <div class="contact-info">
@@ -933,46 +933,11 @@
           </ul>
         </div>
 
-        <form class="inquiry-form" id="inquiry-form" novalidate>
-          <div class="form-grid">
-            <div class="form-row" style="margin-bottom:0;">
-              <label for="f-name">성함</label>
-              <input class="input" type="text" id="f-name" name="name" autocomplete="name" placeholder="홍길동">
-            </div>
-            <div class="form-row" style="margin-bottom:0;">
-              <label for="f-phone">연락처</label>
-              <input class="input" type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="010-0000-0000">
-            </div>
-          </div>
-          <div class="form-grid" style="margin-top:22px;">
-            <div class="form-row" style="margin-bottom:0;">
-              <label for="f-lot">관심 필지</label>
-              <select class="select" id="f-lot" name="lot">
-                <option value="미정">미정 · 상담 후 결정</option>
-                <option value="1">①번 필지</option>
-                <option value="2">②번 필지</option>
-                <option value="3">③번 필지</option>
-                <option value="4">④번 필지</option>
-                <option value="5">⑤번 필지</option>
-                <option value="6">⑥번 필지</option>
-                <option value="7">⑦번 필지</option>
-                <option value="8">⑧번 필지</option>
-                <option value="9">⑨번 필지</option>
-                <option value="10">⑩번 필지</option>
-              </select>
-            </div>
-            <div class="form-row" style="margin-bottom:0;">
-              <label for="f-date">방문 희망일 (선택)</label>
-              <input class="input" type="date" id="f-date" name="date">
-            </div>
-          </div>
-          <div class="form-row" style="margin-top:22px;">
-            <label for="f-msg">문의 내용</label>
-            <textarea class="textarea" id="f-msg" name="message" placeholder="궁금한 점을 적어 주세요. 예) NEST 12로 ⑤번 필지 상담 원합니다."></textarea>
-          </div>
-          <button class="btn btn-cream" type="submit">문자로 문의 보내기</button>
-          <p class="form-note" id="form-note">버튼을 누르면 문자 앱이 열리며, 내용을 확인하신 뒤 보내기를 눌러 주세요. 받는 곳: 010-4434-2616</p>
-        </form>
+        <div class="inquiry-form" id="inquiry-form">
+          <p class="form-note" style="margin-top:0; font-size:13px; color:rgba(247,244,236,0.78);">궁금한 점만 남겨 주세요. 성함과 연락처는 안 적으셔도 됩니다.</p>
+          <a class="btn btn-cream" href="https://docs.google.com/forms/d/e/1FAIpQLScJ6qPBSERbFT3E-vpGbJjva0vxVnOiXsvFTWD9kqhXHfM89g/viewform" target="_blank" rel="noopener">온라인 상담 문의 남기기</a>
+          <p class="form-note">버튼을 누르면 구글 설문이 새 창으로 열립니다. 남기신 내용은 비공개로 접수되며, 확인하는 대로 답변드립니다.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1009,6 +974,6 @@
   </div>
 </div>
 
-<script src="app.js?v=20261225c"></script>
+<script src="app.js?v=20261225d"></script>
 </body>
 </html>

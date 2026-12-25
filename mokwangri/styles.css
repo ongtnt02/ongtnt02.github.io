@@ -908,3 +908,119 @@ h2 {
   .lotmap--front svg { max-width: 520px; }
   .fp-table { min-width: 560px; }
 }
+
+/* ==========================================================================
+   주택 타입 2종 — NEST 12 · LUNA 15·17 (2026-12-25)
+   ========================================================================== */
+.type-list { display: grid; gap: clamp(44px, 5vw, 72px); margin-top: clamp(36px, 4.5vw, 56px); }
+.type-card { padding-top: clamp(22px, 2.8vw, 34px); border-top: 1px solid var(--ink); }
+.type-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(14px, 2.4vw, 40px); align-items: end;
+}
+.type-eyebrow {
+  margin: 0 0 8px; font-size: 11.5px; font-weight: 500; letter-spacing: 0.16em; color: var(--green);
+}
+.type-name {
+  margin: 0; font-size: clamp(26px, 3vw, 38px); font-weight: 500;
+  letter-spacing: -0.02em; line-height: 1.2;
+}
+.type-name span {
+  margin-left: 14px; font-size: 0.42em; font-weight: 400;
+  letter-spacing: 0.01em; color: var(--muted); vertical-align: middle;
+}
+.type-desc { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); }
+
+.type-gallery {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(18px, 2.2vw, 26px);
+}
+.type-photo { margin: 0; min-width: 0; }
+.type-photo-btn {
+  position: relative; display: block; width: 100%; padding: 0; border: 0;
+  background: #EBE6D9; overflow: hidden; cursor: zoom-in;
+}
+.type-photo-btn img {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.type-photo-btn:hover img, .type-photo-btn:focus-visible img { transform: scale(1.03); }
+.type-photo-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.type-zoom {
+  position: absolute; right: 12px; bottom: 12px; padding: 5px 10px;
+  background: rgba(20, 23, 19, 0.72); color: #fff; font-size: 11.5px;
+  letter-spacing: 0.04em; border-radius: 2px;
+}
+.type-photo figcaption { margin-top: 10px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.type-photo figcaption b { display: block; margin-bottom: 2px; font-weight: 500; color: var(--ink-soft); }
+
+.type-detail {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(18px, 3vw, 44px); align-items: start;
+  margin-top: clamp(18px, 2.2vw, 26px); padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--line-soft);
+}
+.type-subhead {
+  margin: 0 0 6px; font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.16em; color: var(--green);
+}
+.type-spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.type-spec-table th {
+  width: 76px; padding: 11px 0; text-align: left; font-weight: 400;
+  color: var(--muted); border-top: 1px solid var(--line-soft); vertical-align: top;
+}
+.type-spec-table td {
+  padding: 11px 0; color: var(--ink); border-top: 1px solid var(--line-soft);
+  line-height: 1.65; word-break: keep-all;
+}
+.type-spec-table tr:first-child th, .type-spec-table tr:first-child td { border-top: 0; padding-top: 6px; }
+.type-spec-table td:last-child { font-weight: 500; }
+
+.type-plan {
+  display: flex; flex-direction: column; width: 100%; padding: 0;
+  border: 1px solid var(--line); background: #fff; cursor: zoom-in;
+  text-align: left; overflow: hidden; transition: border-color 0.2s;
+}
+.type-plan:hover, .type-plan:focus-visible { border-color: var(--green); outline: none; }
+.type-plan-thumb { display: block; width: 100%; background: #fff; overflow: hidden; }
+.type-plan-thumb img {
+  display: block; width: 100%; aspect-ratio: 756 / 718; object-fit: contain;
+  transition: transform 0.6s ease;
+}
+.type-plan:hover .type-plan-thumb img { transform: scale(1.03); }
+.type-plan-label {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 14px; border-top: 1px solid var(--line-soft);
+  font-size: 12.5px; color: var(--green); letter-spacing: 0.02em; background: var(--bg-soft);
+}
+
+/* 모달 — 평면도·사진 전환 */
+.modal-media .modal-img { margin-bottom: 10px; max-height: 56vh; object-fit: contain; background: #fff; }
+.modal-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.modal-thumb {
+  padding: 0; border: 1px solid var(--line); background: #fff; cursor: pointer;
+  overflow: hidden; text-align: center; transition: border-color 0.15s;
+}
+.modal-thumb img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.modal-thumb[data-slide="plan"] img { object-fit: contain; background: #fff; }
+.modal-thumb span {
+  display: block; padding: 6px 4px; border-top: 1px solid var(--line-soft);
+  font-size: 11.5px; color: var(--ink-soft);
+}
+.modal-thumb:hover { border-color: var(--green); }
+.modal-thumb.is-active { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+.modal-thumb.is-active span { color: var(--green); font-weight: 500; }
+.modal-caption { margin: 8px 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+@media (max-width: 860px) {
+  .type-head { grid-template-columns: 1fr; gap: 10px; align-items: start; }
+  .type-detail { grid-template-columns: 1fr; }
+  .type-plan { max-width: 440px; }
+}
+@media (max-width: 620px) {
+  .type-gallery { grid-template-columns: 1fr; }
+  .type-name span { display: block; margin: 6px 0 0; }
+  .type-spec-table th { width: 64px; }
+  .modal-switch { gap: 6px; }
+  .modal-thumb span { font-size: 11px; padding: 5px 2px; }
+}

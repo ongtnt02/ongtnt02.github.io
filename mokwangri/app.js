@@ -2,7 +2,7 @@
    양평 목왕리 전원주택단지 — 인터랙션
    - 앞쪽 전답·대지 34필지 선택 (구역·면적·평·특징 표시)
    - 뒤쪽 그린벨트 텃밭 필지 선택 (면적·구획·특징 표시)
-   - 모델 평면도 모달
+   - 주택 타입(NEST 12 · LUNA 15·17) 사진·평면도 모달
    - 메일 문의 (mailto)
    ========================================================================== */
 (function () {
@@ -25,72 +25,34 @@
       note: "띠 부분이 655까지 이어짐 · 본체 통로" }
   };
 
-  var MODELS = {
-    cube10: {
-      name: "CUBE 10", pyeong: "10평형", slug: "cube10",
-      size: "단독 9.80 × 3.50m",
-      config: "거실 · 주방 · 방 · 화장실",
-      desc: "농촌체류형 쉼터로 제작된 모델, 달콤한 휴식을 주는 체류형 쉼터 특화 모델입니다."
-    },
-    lego10: {
-      name: "LEGO 10", pyeong: "10평형", slug: "lego10",
-      size: "단독 9.80 × 3.50m · 복층 9.52 × 3.24m",
-      config: "거실 · 주방 · 방(복층) · 화장실 · 다용도실",
-      desc: "농촌체류형 쉼터로 제작된 모델, 쉼을 즐겁게 조립하는 나만의 놀이터 같은 공간 모델입니다."
-    },
-    amora10: {
-      name: "AMORA 10", pyeong: "10평형 (TYPE 1·2)", slug: "amora10",
-      size: "TYPE1 9.80 × 3.50m · TYPE2 10.60 × 3.24m",
-      config: "거실 · 주방 · 방 · 화장실",
-      desc: "1인 가구를 위한 아담한 나만의 공간을 즐길 수 있는 모델입니다."
-    },
+  var TYPES = {
     nest12: {
-      name: "NEST 12", pyeong: "12평형", slug: "nest12",
-      size: "단독 12.00 × 3.50m",
+      num: "TYPE 01", name: "NEST 12", pyeong: "12평형", size: "단독 12.00 × 3.50m",
       config: "거실 · 주방 · 방1 · 화장실 · 다용도실",
-      desc: "자연스러운 곡선이 자연과 어우러져 전체적인 분위기가 조화로운 모델입니다."
-    },
-    forest12: {
-      name: "FOREST 12/13.5", pyeong: "12·13.5평형 복층", slug: "forest12",
-      size: "12 TYPE 9.52 × 3.24m + 4.30 × 3.24m(2F) · 13.5 TYPE 9.80 × 3.50m + 4.30 × 3.50m(2F)",
-      config: "복층 — 평면도 시트 참고",
-      desc: "3면의 대창이 숲속에 있는 듯 자연을 오롯이 느끼게 하는, 자연과 가장 가까운 모델입니다."
+      desc: "자연스러운 곡선이 자연과 어우러져 전체적인 분위기가 조화로운 모델입니다. 은회색의 둥근 모서리 외관에 통창과 목재 데크가 어울립니다.",
+      plan: "assets/plan-nest12.jpg",
+      planAlt: "NEST 12 평면도 — 3D 내부 투시도와 치수 평면도, 제조·단열·마감 스펙",
+      planCaption: "평면도 — 3D 내부 투시도와 치수 평면도(단독 12.00 × 3.50m)",
+      photos: [
+        { src: "assets/village-nest12.jpg", caption: "각도 1 — 단지 도로 쪽 사선 뷰",
+          alt: "NEST 12 외관 콘셉트 이미지 1 — 은회색 둥근 모서리 단층 주택, 목재 데크와 돌담 정원, 소하천과 마을이 보이는 노을 사선 뷰" },
+        { src: "assets/village-nest12-alt.jpg", caption: "각도 2 — 마당·데크 근경",
+          alt: "NEST 12 외관 콘셉트 이미지 2 — 잔디 마당에서 바라본 은회색 둥근 모서리 주택, 목재 데크와 테이블, 자갈길" }
+      ]
     },
     luna15: {
-      name: "LUNA 15/17", pyeong: "15·17평형", slug: "luna15",
-      size: "15 TYPE A동 6.50 × 3.24m · B동 9.52 × 3.24m / 17 TYPE A동 6.50 × 3.50m · B동 9.80 × 3.50m",
+      num: "TYPE 02", name: "LUNA 15·17", pyeong: "15·17평형", size: "15 TYPE A동 6.50 × 3.24m · B동 9.52 × 3.24m / 17 TYPE A동 6.50 × 3.50m · B동 9.80 × 3.50m",
       config: "거실 · 주방 · 방 · 화장실",
-      desc: "루나의 단층형, 실용적으로 모던한 나만의 공간을 위한 모델입니다."
-    },
-    lunahigh19: {
-      name: "LUNA HIGH 19/21", pyeong: "19·21평형 복층", slug: "lunahigh19",
-      size: "19 TYPE A동 6.50 × 3.24m(복층 3.70 × 3.24m) · B동 9.52 × 3.24m / 21 TYPE A동 6.50 × 3.50m(복층 3.70 × 3.50m) · B동 9.80 × 3.50m",
-      config: "복층 — 평면도 시트 참고",
-      desc: "생활공간의 분리와 높은 층고의 개방감이 뛰어나며 다락의 공간으로 실용적인 모델입니다."
-    },
-    prime20: {
-      name: "PRIME 20", pyeong: "20평형", slug: "prime20",
-      size: "A동 9.80 × 3.50m · B동 9.80 × 3.50m · 전체 9,800 × 7,000mm",
-      config: "단층 — 거실 · 주방 · 다용도실 · 욕실1 · 침실1 · 침실2",
-      desc: "단층 20평형으로 거실·주방·다용도실과 침실 2개, 욕실을 갖춘 실용적인 모델입니다."
-    },
-    prime24: {
-      name: "PRIME 24", pyeong: "24평형", slug: "prime24",
-      size: "A동 11.60 × 3.50m · B동 11.60 × 3.50m",
-      config: "거실 · 주방 · 방1 · 방2 · 화장실 · 다용도실",
-      desc: "자연의 감성을 담아, 툭 트인 채광으로 사계절 내내 쾌적한 공간의 모델입니다."
-    },
-    luna24: {
-      name: "LUNA 24", pyeong: "24평형 복층", slug: "luna24",
-      size: "A동 9.80 × 3.50m · B동 7.10 × 3.50m · 현관 1.70 × 1.50m · 다락 4.30 × 3.50m",
-      config: "1F — 거실 · 주방 · 다용도실 · 욕실1 · 욕실2 · 침실 / 복층 — 침실(복층) · 창고(복층)",
-      desc: "1층에 거실·주방·다용도실·욕실 2개와 침실, 복층에 침실과 창고를 둔 24평형 모델입니다."
-    },
-    frame27: {
-      name: "FRAME 27", pyeong: "27평형 복층", slug: "frame27",
-      size: "A동 9.80 × 3.50m · B동 6.50 × 3.50m · 1F/2F 복층",
-      config: "복층 — 평면도 시트 참고",
-      desc: "더 넓게, 2층형 세대 분리를 통해 각 세대 별 프라이빗한 생활이 가능한 모델입니다."
+      desc: "루나의 단층형, 실용적으로 모던한 나만의 공간을 위한 모델입니다. 코르텐 색의 ㄱ자형 외관에 퍼골라가 있는 마당이 어울립니다.",
+      plan: "assets/plan-luna15.jpg",
+      planAlt: "LUNA 15·17 평면도 — ㄱ자형 3D 내부 투시도와 15·17 TYPE 치수 평면도, 제조·단열·마감 스펙",
+      planCaption: "평면도 — ㄱ자형 3D 내부 투시도와 15·17 TYPE 치수 평면도",
+      photos: [
+        { src: "assets/village-luna17.jpg", caption: "각도 1 — 단지 도로 쪽 사선 뷰",
+          alt: "LUNA 15·17 외관 콘셉트 이미지 1 — 코르텐 색 ㄱ자형 단층 주택과 퍼골라, 꽃과 수목을 심은 정원, 단지 도로 사선 뷰" },
+        { src: "assets/village-luna17-alt.jpg", caption: "각도 2 — 정원·퍼골라 근경",
+          alt: "LUNA 15·17 외관 콘셉트 이미지 2 — 정원에서 바라본 코르텐 ㄱ자형 주택과 퍼골라, 데크 테이블, 수국과 자갈길" }
+      ]
     }
   };
 
@@ -264,25 +226,71 @@
     if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
   });
 
-  $all("[data-model]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var m = MODELS[btn.getAttribute("data-model")];
-      if (!m) return;
-      openModal(
-        '<p class="modal-eyebrow">부경아리아 모듈러 라인업</p>' +
-        '<h3 class="modal-title" id="modal-title">' + m.name + "</h3>" +
-        '<p class="modal-meta">' + m.pyeong + " · " + m.size + "</p>" +
-        '<img class="modal-img" src="assets/plan-' + m.slug + '.jpg" width="756" height="718" alt="' + m.name + ' 평면도 시트 — 3D 내부 투시도와 치수 평면도, 제조·단열·마감 스펙">' +
-        '<div class="modal-body">' +
-        "<p>" + m.desc + "</p>" +
+  function typeSlides(t) {
+    var slides = [{ key: "plan", src: t.plan, alt: t.planAlt, caption: t.planCaption, label: "평면도" }];
+    t.photos.forEach(function (p, idx) {
+      slides.push({ key: String(idx), src: p.src, alt: p.alt, caption: p.caption, label: "사진 " + (idx + 1) });
+    });
+    return slides;
+  }
+
+  function showSlide(t, slides, key) {
+    var cur = slides.filter(function (x) { return x.key === key; })[0] || slides[0];
+    var img = $("#modal-main");
+    var cap = $("#modal-caption");
+    if (img) { img.src = cur.src; img.alt = cur.alt; }
+    if (cap) cap.textContent = cur.caption;
+    $all(".modal-thumb", modalContent).forEach(function (b) {
+      var on = b.getAttribute("data-slide") === cur.key;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function openType(typeId, slideKey) {
+    var t = TYPES[typeId];
+    if (!t) return;
+    var slides = typeSlides(t);
+    var thumbs = slides.map(function (sl) {
+      return '<button class="modal-thumb" type="button" data-slide="' + sl.key + '" aria-pressed="false">' +
+        '<img src="' + sl.src + '" alt="">' +
+        '<span>' + sl.label + '</span></button>';
+    }).join("");
+    openModal(
+      '<p class="modal-eyebrow">' + t.num + ' · 주택 타입</p>' +
+      '<h3 class="modal-title" id="modal-title">' + t.name + '</h3>' +
+      '<p class="modal-meta">' + t.pyeong + " · " + t.size + '</p>' +
+      '<div class="modal-media">' +
+        '<img class="modal-img" id="modal-main" src="' + t.plan + '" alt="' + t.planAlt + '">' +
+        '<div class="modal-switch" aria-label="평면도와 사진 전환">' + thumbs + '</div>' +
+        '<p class="modal-caption" id="modal-caption"></p>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        "<p>" + t.desc + "</p>" +
         '<ul class="spec-list">' +
-        "<li><span>구성</span>" + m.config + "</li>" +
-        "<li><span>크기</span>" + m.size + "</li>" +
+          "<li><span>평형</span>" + t.pyeong + "</li>" +
+          "<li><span>구성</span>" + t.config + "</li>" +
+          "<li><span>크기</span>" + t.size + "</li>" +
         "</ul>" +
         '<div class="price-line"><span>주택가</span><strong>상담 시 안내</strong></div>' +
-        '<p class="small-note" style="margin-top:14px;">평면도·사양은 부경아리아 공개 자료 기준이며, 옵션과 설치 조건에 따라 달라질 수 있습니다. 대지에 지을 수 있는 용도·규모는 관계 법령과 인허가 기준에 따르며, 필지별 건축 가능 범위는 상담 시 안내합니다.</p>' +
+        '<p class="small-note" style="margin-top:14px;">평면도·스펙은 제공 자료 기준이며, 옵션과 설치 조건에 따라 달라질 수 있습니다. 외관 사진은 주택 타입 외관을 참고한 AI 콘셉트 이미지(실제 시공 사진 아님)입니다. 대지에 지을 수 있는 용도·규모는 관계 법령과 인허가 기준에 따르며, 필지별 건축 가능 범위는 상담 시 안내합니다.</p>' +
         "</div>"
-      );
+    );
+    modalContent.setAttribute("data-type-cur", typeId);
+    showSlide(t, slides, slideKey || "plan");
+  }
+
+  modalContent.addEventListener("click", function (e) {
+    var btn = e.target.closest(".modal-thumb");
+    if (!btn) return;
+    var t = TYPES[modalContent.getAttribute("data-type-cur")];
+    if (!t) return;
+    showSlide(t, typeSlides(t), btn.getAttribute("data-slide"));
+  });
+
+  $all("[data-type]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openType(btn.getAttribute("data-type"), btn.getAttribute("data-slide"));
     });
   });
 
